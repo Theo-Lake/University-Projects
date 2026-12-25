@@ -9,7 +9,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
 
-studentID = 39944042
+SEED = 42
 
 # DATA AND PREPARATION
 
@@ -18,8 +18,8 @@ column_names = ['Id', 'RI', 'Na', 'Mg', 'Al', 'Si', 'K', 'Ca', 'Ba', 'Fe', 'Type
 # Load the Glass Identification dataset
 data = pd.read_csv('./glass+identification/glass.data', header=None, names=column_names)
 
-# Seed random number generator with student ID for reproducibility
-np.random.seed(studentID)
+# Seed random number generator for reproducibility
+np.random.seed(SEED)
 
 # Drop Id column which carries no useful information for classification
 data = data.drop(columns=['Id'])
